@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartHole Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dash">
+<header class="top">
+  <h1>SmartHole Dashboard</h1>
+  <span class="src" id="src">loading data</span>
+  <div class="actions">
+    <button class="btn ghost small" id="simNew">Simulate rover report</button>
+    <button class="btn ghost small" id="simDup">Re-detect last one</button>
+    <button class="btn ghost small" id="csv">Export CSV</button>
+    <button class="btn ghost small" id="reset">Reset demo data</button>
+    <a class="btn ghost small" id="logout" href="/logout">Log out</a>
+  </div>
+</header>
+
+<nav class="stats" id="stats" aria-label="Filter by status"></nav>
+
+<main class="grid">
+  <section class="left">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search by ID or road" aria-label="Search">
+      <select id="fSev" aria-label="Severity">
+        <option value="">All severities</option>
+        <option value="severe">Severe</option>
+        <option value="moderate">Moderate</option>
+        <option value="minor">Minor</option>
+      </select>
+      <select id="sort" aria-label="Sort order">
+        <option value="priority">Repair priority</option>
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>ID</th><th>Road</th><th>Severity</th><th>Status</th><th>Last seen</th><th class="num">Seen</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No potholes match these filters.</p>
+    </div>
+  </section>
+
+  <section class="right">
+    <div id="map"></div>
+    <div id="detail" class="detail"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/store.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
