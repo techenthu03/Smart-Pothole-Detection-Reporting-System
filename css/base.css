@@ -1,0 +1,48 @@
+:root {
+  --asphalt: #1e2227;
+  --asphalt-2: #2a3037;
+  --asphalt-3: #3a424b;
+  --kerb: #d8dbdd;
+  --paper: #eef0f2;
+  --white: #fbfbfa;
+  --sign: #1f4e8c;
+  --sign-dark: #17395f;
+  --ink: #16191d;
+  --muted: #5d6670;
+  --minor: #3e9b5a;
+  --moderate: #e0a100;
+  --severe: #c93a2c;
+  --font: "Bahnschrift", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font); font-size: 15px; line-height: 1.4; color: var(--ink); background: var(--paper); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #7fb0ec; outline-offset: 2px; }
+
+.btn {
+  border: 1px solid var(--sign); background: var(--sign); color: #fff;
+  padding: 8px 14px; border-radius: 4px; font-weight: 600;
+}
+.btn:hover { background: var(--sign-dark); }
+.btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn.ghost:hover { background: rgba(127,127,127,.15); }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+
+/* severity dot + status tag, used in both apps */
+.sev { display: inline-flex; align-items: center; gap: 6px; text-transform: capitalize; }
+.sev::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.sev.minor { --c: var(--minor); }
+.sev.moderate { --c: var(--moderate); }
+.sev.severe { --c: var(--severe); }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 13px; border: 1px solid; white-space: nowrap; }
+.tag.reported { color: #5d6670; border-color: #9aa3ac; border-style: dashed; }
+.tag.confirmed { color: #1f4e8c; border-color: #1f4e8c; }
+.tag.under_repair { color: #8a5a00; border-color: #c98a10; background: #fff4d6; }
+.tag.rectified { color: #2f7a47; border-color: #2f7a47; background: #e4f2e8; }
+
+.leaflet-container { font-family: var(--font); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
