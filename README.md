@@ -16,10 +16,12 @@ Easiest, no install: double-click `index.html` or `dashboard.html`.
 It uses the dummy data in `js/seed.js` and keeps changes in the browser.
 Needs internet for the map (Leaflet + OpenStreetMap tiles).
 
+To run using demo data:
 Live demo (dummy data, no backend): #For collaborators to easily locate the two dummy dashboards
 Driver app: https://techenthu03.github.io/Smart-Pothole-Detection-Reporting-System/
 Dashboard: https://techenthu03.github.io/Smart-Pothole-Detection-Reporting-System/dashboard.html
 
+To run locally (with live server):
 With the backend (shows the real flow):
 
     pip install flask
