@@ -109,10 +109,51 @@ def now_iso():
 # ---------- API ----------
 @app.get("/api/potholes")
 def list_potholes():
+    status = request.args.get("status")
+    severity = request.args.get("severity")
+    road = request.args.get("road")
+    if status and status not in STATUSES:
+        return jsonify(error="status must be one of " + ", ".join(STATUSES)), 400
+    if severity and severity not in SEVERITIES:
+        return jsonify(error="severity must be one of " + ", ".join(SEVERITIES)), 400
+    clauses, params = [], []
+    if status:
+        clauses.append("status = ?")
+        params.append(status)
+    if severity:
+        clauses.append("severity = ?")
+        params.append(severity)
+    if road:
+        clauses.append("road LIKE ?")
+        params.append(f"%{road}%")
+    where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
     con = db()
-    rows = con.execute("SELECT * FROM potholes ORDER BY id").fetchall()
+    rows = con.execute(f"SELECT * FROM potholes{where} ORDER BY id", params).fetchall()
     con.close()
     return jsonify([row_to_dict(r) for r in rows])
+
+
+@app.get("/api/stats")
+def stats():
+    con = db()
+    total = con.execute("SELECT COUNT(*) FROM potholes").fetchone()[0]
+    total_detections = con.execute("SELECT COALESCE(SUM(detections), 0) FROM potholes").fetchone()[0]
+    by_status = {s: 0 for s in STATUSES}
+    for status, n in con.execute("SELECT status, COUNT(*) FROM potholes GROUP BY status"):
+        by_status[status] = n
+    by_severity = {s: 0 for s in SEVERITIES}
+    for severity, n in con.execute("SELECT severity, COUNT(*) FROM potholes GROUP BY severity"):
+        by_severity[severity] = n
+    by_road = {road: n for road, n in con.execute("SELECT road, COUNT(*) FROM potholes GROUP BY road")}
+    con.close()
+    return jsonify(
+        total=total,
+        open=total - by_status["rectified"],
+        total_detections=total_detections,
+        by_status=by_status,
+        by_severity=by_severity,
+        by_road=by_road,
+    )
 
 
 @app.post("/api/potholes")
